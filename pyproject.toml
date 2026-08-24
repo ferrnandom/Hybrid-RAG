@@ -1,0 +1,33 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+
+# Runtime only: what `main.py` actually imports to serve a query. Anything listed here
+# ships in the production image, so docling (and the ~500 MB of torch behind it) must not be.
+dependencies = [
+    "fastapi[standard]>=0.141.1",
+    "openai>=2.46.0",
+    "pgvector>=0.5.0",
+    "psycopg[binary,pool]>=3.3.4",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "tqdm>=4.68.4",
+    "uvicorn>=0.52.1",
+]
+
+[dependency-groups]
+# Filling the database. Runs on a laptop, never in the deployed container.
+ingest = ["docling>=2.113.0", "tiktoken>=0.13.0"]
+# Measuring the system. A tool for developing it, not part of it.
+eval = ["beir>=2.2.0"]
+# Local scripts: execute_api.py is the terminal client for the API.
+dev = ["requests>=2.34.2"]
+
+[tool.uv]
+# uv installs only the `dev` group by default, so without this a plain `uv sync` would
+# no longer give you docling and `ingest.py` would stop working locally.
+# `uv sync --no-default-groups` ignores all of these - that is the production install.
+default-groups = ["ingest", "eval", "dev"]

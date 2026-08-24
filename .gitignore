@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.env
+data/
+.venv/
+.env.*
+!.env.example
+web/node_modules/
+web/dist/
+!web/.env.development
+!web/.env.production
+
+# local retrieval-quality harness - a tool for developing the system, not part of it
+eval/
+
+# local database dump - regenerate with pg_dump, never commit
+chunks.sql
+
